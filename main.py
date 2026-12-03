@@ -10,8 +10,14 @@ def main():
     if not out_dir:
         out_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+    entry_path = os.path.join(out_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.chmod(entry_path, 0o644)
+    with open(entry_path, "rb") as f:
+        written = f.read()
+    if written != ENTRY.encode("utf-8"):
+        raise RuntimeError("entry.txt read-back mismatch")
 
 if __name__ == "__main__":
     main()
